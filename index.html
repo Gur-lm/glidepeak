@@ -186,14 +186,14 @@ footer b{color:#fff}
 <section class="view" id="v-rejoindre">
  <div class="band"><div class="wrap">
   <h1>Nous rejoindre</h1>
-  <p style="color:var(--mute);max-width:42em;font-size:18px">14 personnes travaillent aujourd'hui à l'atelier de Soorts-Hossegor. Avec la nouvelle CNC 5 axes et la gamme de bodyboards, l'équipe grandit. Voici nos métiers.</p>
+  <p style="color:var(--mute);max-width:42em;font-size:18px">14 personnes travaillent à l'atelier de Soorts-Hossegor. Nous ne recrutons pas en permanence, mais nous lisons et gardons toutes les candidatures : renforts saisonniers au printemps et à l'automne, stages, alternances, ou un poste qui se libère. Voici nos métiers.</p>
   <div class="filters" role="group" aria-label="Pôles">
    <button data-j="tout" aria-pressed="true">Tous</button><button data-j="Atelier" aria-pressed="false">Atelier</button><button data-j="Commerce" aria-pressed="false">Commerce</button><button data-j="Gestion" aria-pressed="false">Gestion</button><button data-j="Logistique" aria-pressed="false">Logistique</button>
   </div>
   <div class="jobs" id="jobs"></div>
  </div></div>
  <div class="band" style="background:var(--sand)"><div class="wrap two">
-  <div><h2>Candidature spontanée</h2><p style="color:var(--mute)">Tu surfes, tu rides, tu aimes le travail bien fait ? Envoie-nous quelques lignes. Nous répondons à toutes les candidatures sous deux semaines.</p>
+  <div><h2>Candidature spontanée</h2><p style="color:var(--mute)">Tu surfes, tu rides, tu aimes le travail bien fait ? Envoie-nous quelques lignes. Nous répondons à chaque candidature, même quand nous n'avons pas de poste ouvert.</p>
   <p style="color:var(--mute)">Atelier GlidePeak, ZA Pédebert, 40150 Soorts-Hossegor<br>recrutement@glidepeak.fr</p></div>
   <form id="apply">
    <label>Nom et prénom<input id="fName" required autocomplete="name"></label>
@@ -370,14 +370,14 @@ const steps=[["1960","Pierre, menuisier de marine à Capbreton, façonne ses pre
  ["2027","Arrivée d'une CNC de shaping 5 axes et préparation de la gamme de bodyboards pour enfants."]];
 document.getElementById("timeline").innerHTML=steps.map(s=>`<li><b>${s[0]}</b><p>${s[1]}</p></li>`).join("");
 
-const jobs=[["Shaper designer","Atelier","CDI","Dessiner les nouveaux modèles, programmer la CNC 5 axes et transmettre le savoir-faire de la maison."],
- ["Opérateur·rice de stratification","Atelier","CDI · 9 postes","Poser la fibre et la résine biosourcée, poncer et finir les planches à la main."],
- ["Opérateur·rice de presse snowboard","Atelier","Saisonnier · sept. à fév.","Assembler noyau, semelle et carres, puis presser à chaud les snowboards."],
- ["Responsable commercial et e-shop","Commerce","CDI","Suivre les surfshops, skishops et grandes enseignes, animer le site et les réseaux."],
- ["Chargé·e de communication RSE","Commerce","Alternance","Préparer les labels ECOBOARD et Origine France Garantie, organiser les nettoyages de spots."],
- ["Assistant·e administratif·ve et comptable","Gestion","CDI","Facturation, relances clients, paie et préparation des déclarations de TVA."],
- ["Stagiaire contrôle de gestion","Gestion","Stage · 4 à 6 mois","Suivre le budget, analyser les écarts sur la résine et la main-d'œuvre, construire le tableau de bord mensuel."],
- ["Magasinier·ère préparateur·rice","Logistique","CDI","Réceptionner la résine et les noyaux, préparer les commandes et expédier les planches."]];
+const jobs=[["Shaper designer","Atelier","Candidature spontanée","Dessiner les nouveaux modèles, programmer la CNC 5 axes et transmettre le savoir-faire de la maison."],
+ ["Opérateur·rice de stratification","Atelier","Équipe de 9 · candidature spontanée","Poser la fibre et la résine biosourcée, poncer et finir les planches à la main."],
+ ["Opérateur·rice de presse snowboard","Atelier","Renfort saisonnier · oct. à déc.","Assembler noyau, semelle et carres, puis presser à chaud les snowboards."],
+ ["Responsable commercial et e-shop","Commerce","Candidature spontanée","Suivre les surfshops, skishops et grandes enseignes, animer le site et les réseaux."],
+ ["Chargé·e de communication RSE","Commerce","Alternance · selon les années","Préparer les labels ECOBOARD et Origine France Garantie, organiser les nettoyages de spots."],
+ ["Assistant·e administratif·ve et comptable","Gestion","Candidature spontanée","Facturation, relances clients, paie et préparation des déclarations de TVA."],
+ ["Stagiaire contrôle de gestion","Gestion","Stage · 4 à 6 mois, selon les années","Suivre le budget, analyser les écarts sur la résine et la main-d'œuvre, construire le tableau de bord mensuel."],
+ ["Magasinier·ère préparateur·rice","Logistique","Candidature spontanée","Réceptionner la résine et les noyaux, préparer les commandes et expédier les planches."]];
 let jf="tout";const jobsEl=document.getElementById("jobs"),fJob=document.getElementById("fJob");
 function renderJobs(){jobsEl.innerHTML=jobs.filter(j=>jf==="tout"||j[1]===jf).map(j=>`<article class="job"><div class="meta"><span>${j[1]}</span><span>${j[2]}</span></div><h3>${j[0]}</h3><p>${j[3]}</p><button class="btn ghost" data-job="${j[0]}">Postuler</button></article>`).join("")}
 fJob.innerHTML=["Candidature spontanée",...jobs.map(j=>j[0])].map(n=>`<option>${n}</option>`).join("");
