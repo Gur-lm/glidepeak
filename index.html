@@ -42,12 +42,14 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.stage{height:330px;display:grid;place-items:center;position:relative}
+.stage{height:390px;display:grid;place-items:center;position:relative;padding-bottom:40px}
 .stage.surf{background:linear-gradient(180deg,#bfe7ef,#e9f6f3 70%,#f1e3c8)}
 .stage.snow{background:linear-gradient(180deg,#cfdcf0,#f3f6fb 75%,#ffffff)}
 .stage.body{background:linear-gradient(180deg,#ffd9b8,#fff1df 70%,#f1e3c8)}
 .stage svg{height:300px;width:auto;filter:drop-shadow(0 14px 14px rgba(13,42,51,.28));transition:transform .4s}
 .stage.photo{background:#fff}
+.stage.design{background:radial-gradient(ellipse at 50% 35%,#ffffff,#ecebe7 80%)}
+.stage svg.shot{height:330px;filter:none}
 .stage img{max-height:300px;max-width:90%;object-fit:contain;transition:transform .4s}
 .card:hover .stage svg,.card:hover .stage img{transform:rotate(-4deg) translateY(-4px)}
 .tag{position:absolute;top:14px;left:14px;background:var(--coral);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
@@ -103,7 +105,7 @@ footer b{color:#fff}
 </style>
 </head>
 <body>
-<div class="demo">Projet étudiant (M1 FECG, IAE de Toulon) : GlidePeak est une entreprise fictive, aucune vente réelle.</div>
+<div class="demo">Projet étudiant (Master 1 Finance d'entreprise, Université de Toulon) : GlidePeak est une entreprise fictive, aucune vente réelle.</div>
 <header><nav class="nav" aria-label="Navigation principale">
 <a class="logo" href="#accueil"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 30 L14 12 L21 22 L26 15 L38 30 Z" fill="#0f5468"/><path d="M14 12 L17.5 17 L14 19 L11 17 Z M26 15 L28.5 18.5 L26 20 L23.5 18.5 Z" fill="#fff"/><path d="M2 33 Q8 29 14 33 T26 33 T38 33" stroke="#ff5a4e" stroke-width="3" fill="none" stroke-linecap="round"/></svg>GLIDEPEAK</a>
 <a class="tab" href="#accueil">Accueil</a><a class="tab" href="#shop">Shop</a><a class="tab" href="#histoire">Notre histoire</a><a class="tab" href="#rejoindre">Nous rejoindre</a>
@@ -123,7 +125,7 @@ footer b{color:#fff}
   <div><b>3 générations</b>de shapers dans la famille Laborde</div>
   <div><b>900 m²</b>d'atelier, zone de Pédebert à Hossegor</div>
   <div><b>6 000</b>planches prévues en 2027</div>
-  <div><b>Gold Level</b>ECOBOARD pour toute la gamme</div>
+  <div><b>ECOBOARD</b>Level One visé en 2027, Gold Level en 2028</div>
  </div></div>
  <div class="band"><div class="wrap">
   <h2>Nos best-sellers</h2>
@@ -134,7 +136,7 @@ footer b{color:#fff}
 <section class="view" id="v-shop">
  <div class="band"><div class="wrap">
   <h1>Shop</h1>
-  <p style="color:var(--mute);max-width:40em">Choisis ta planche, son coloris et sa taille. Chaque modèle est fabriqué à la commande dans notre atelier landais. Prix publics conseillés TTC.</p>
+  <p style="color:var(--mute);max-width:40em">Choisis ta planche, son coloris et sa taille. Chaque modèle est fabriqué dans notre atelier landais. Prix publics conseillés TTC.</p>
   <div class="filters" role="group" aria-label="Catégories">
    <button data-f="tout" aria-pressed="true">Tout</button><button data-f="surf" aria-pressed="false">Surf</button><button data-f="snow" aria-pressed="false">Snowboard</button><button data-f="body" aria-pressed="false">Bodyboard</button><button data-f="vet" aria-pressed="false">Vêtements</button>
   </div>
@@ -209,7 +211,7 @@ footer b{color:#fff}
  <div><b>GLIDEPEAK SAS</b><br>ZA Pédebert, 40150 Soorts-Hossegor<br>Capital de 300 000 €</div>
  <div><b>Le shop</b><br><a href="#shop">Surfs</a> · <a href="#shop">Snowboards</a> · <a href="#shop">Bodyboards</a></div>
  <div><b>La maison</b><br><a href="#histoire">Notre histoire</a> · <a href="#rejoindre">Nous rejoindre</a></div>
- <div style="font-size:13px;opacity:.85">Entreprise fictive créée pour le projet de gestion budgétaire du groupe 5 (IAE de Toulon). Photos de planches utilisées uniquement à titre d'illustration : elles montrent des produits d'autres marques, sans lien avec ce projet. Autres visuels dessinés pour le site.</div>
+ <div style="font-size:13px;opacity:.85">Entreprise fictive créée pour le projet de gestion budgétaire du groupe 5 (Master 1 Finance d'entreprise, Université de Toulon). Photos de planches utilisées uniquement à titre d'illustration : elles montrent des produits d'autres marques, sans lien avec ce projet. Autres visuels dessinés pour le site.</div>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
 
@@ -219,28 +221,70 @@ const P={
  surf:"M60 8 C95 60 112 140 112 200 C112 280 98 350 76 392 L44 392 C22 350 8 280 8 200 C8 140 25 60 60 8Z",
  fish:"M60 14 C92 60 112 140 112 210 C112 290 102 350 88 392 L72 370 L60 392 L48 370 L32 392 C18 350 8 290 8 210 C8 140 28 60 60 14Z",
  snow:"M22 34 Q22 8 60 8 Q98 8 98 34 L98 74 Q90 200 98 326 L98 366 Q98 392 60 392 Q22 392 22 366 L22 326 Q30 200 22 74Z",
- body:"M14 112 Q14 84 60 84 Q106 84 106 112 L106 296 Q106 322 82 322 L38 322 Q14 322 14 296Z"};
+ body:"M12 72 Q12 48 60 48 Q108 48 108 72 L110 298 Q111 332 94 342 Q78 327 60 327 Q42 327 26 342 Q9 332 10 298Z"};
 const motifs={
  uni:"",
  vague:'<path d="M-10 0 Q5 -10 20 0 T50 0 T80 0 T110 0 T140 0" stroke="#fff" stroke-width="4" fill="none" opacity=".75"/>',
  rayures:'<rect x="0" y="-6" width="140" height="12" fill="#fff" opacity=".55"/>',
  sommets:'<path d="M-10 10 L10 -12 L30 10 L50 -12 L70 10 L90 -12 L110 10 L130 -12" stroke="#fff" stroke-width="4" fill="none" opacity=".75"/>'};
 let uid=0;
-function board(shape,c,motif){
- const id="b"+(uid++),d=P[shape],sn=shape==="snow",bd=shape==="body";
+const DIMS={graviere:"6'2 × 19⅜ × 2 7/16",estagnots:"5'8 × 21 × 2 ½","pic-anie":"156 cm · all-mountain",gourette:"150 cm · twin","petite-vague":"36 in"};
+function lum(h){h=h.replace("#","");const n=parseInt(h.length===3?h.replace(/./g,"$&$&"):h,16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255}
+function board(shape,c,motif,side,model,dims){
+ side=side||"deck";const id="b"+(uid++),d=P[shape],sn=shape==="snow",bd=shape==="body",fish=shape==="fish",surf=!sn&&!bd,deck=side==="deck";
+ const ink=lum(c[0])>.62?"#1c2a30":"#ffffff";
+ let base=c;if(sn&&!deck)base=["#23272d","#111418"];if(bd&&!deck)base=["#f4f6f7","#dfe5e8"];
  let rows="";
- if(motif!=="uni"){const step=motif==="rayures"?46:34;for(let y=(bd?110:30);y<(bd?320:390);y+=step)rows+=`<g transform="translate(0 ${y})${motif==="rayures"?" rotate(-8 60 0)":""}">${motifs[motif]}</g>`}
- const ins=sn?[110,130,270,290].map(y=>[44,60,76].map(x=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#000" opacity=".35"/>`).join("")).join(""):"";
- return `<svg viewBox="0 0 120 400" role="img" aria-label="Planche"><defs>
- <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>
- <linearGradient id="${id}r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".18" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity=".22"/><stop offset=".82" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+ if(motif!=="uni"&&!(sn&&!deck)&&!(bd&&!deck)){
+  if(motif==="rayures")rows=`<g opacity=".9"><path d="M-20 150 L140 110 L140 128 L-20 168Z" fill="${ink}" opacity=".85"/><path d="M-20 176 L140 136 L140 142 L-20 182Z" fill="${c[1]}" opacity=".9"/></g>`;
+  else if(motif==="vague"){for(let i=0;i<4;i++){const y=250+i*16;rows+=`<path d="M-10 ${y} C20 ${y-18} 40 ${y+14} 60 ${y} S100 ${y-14} 130 ${y}" stroke="${ink}" stroke-width="${3-i*.5}" fill="none" opacity="${.75-i*.12}"/>`}}
+  else if(motif==="sommets"){for(let i=0;i<7;i++){const y=120+i*24;rows+=`<path d="M-10 ${y+30} L16 ${y} L30 ${y+14} L52 ${y-16} L74 ${y+10} L92 ${y-4} L130 ${y+30}" stroke="${ink}" stroke-width="1.1" fill="none" opacity="${.65-i*.06}"/>`}}
+ }
+ let extra="";
+ if(surf){
+  extra+=`<line x1="60" y1="0" x2="60" y2="400" stroke="#c9a46a" stroke-width="1.3" opacity=".85"/>`;
+  if(deck){
+   extra+=`<g transform="translate(0 ${fish?318:322})"><path d="M14 0 H106 V80 H14Z" fill="#2a2f34"/>${[8,16,24,32,40,48,56,64].map(y=>`<line x1="14" x2="106" y1="${y}" y2="${y}" stroke="#4a5158" stroke-width="1.4"/>`).join("")}<path d="M14 66 Q60 52 106 66 V80 H14Z" fill="#33393f"/></g>`;
+   extra+=`<circle cx="60" cy="${fish?360:382}" r="3.4" fill="#e9e9e9" stroke="#999" stroke-width=".8"/><circle cx="60" cy="${fish?360:382}" r="1.2" fill="#777"/>`;
+   extra+=`<g transform="translate(60 92)"><circle r="11" fill="none" stroke="${ink}" stroke-width="1.6" opacity=".9"/><path d="M-7 4 L-2 -4 L1 1 L3 -2 L8 4Z" fill="${ink}" opacity=".9"/><path d="M-8 6.5 Q-4 4.5 0 6.5 T8 6.5" stroke="#ff5a4e" stroke-width="1.4" fill="none"/></g><text x="60" y="118" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="7.5" letter-spacing="1.6" fill="${ink}" opacity=".9">GLIDEPEAK</text>`;
+  }else{
+   const fin=(x,y,s,r)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M-2 -12 Q4 -2 3 12 L-3 12 Q-4 0 -2 -12Z" fill="#1a1f23" opacity=".92"/>`;
+   extra+=fish?fin(34,356,1.25,-8)+fin(86,356,1.25,8):fin(31,338,1,-6)+fin(89,338,1,6)+fin(60,372,1.1,0);
+   extra+=`<text transform="translate(57 300) rotate(-90)" font-family="Archivo,sans-serif" font-size="5.6" fill="${ink}" opacity=".7">${dims||""}</text><text transform="translate(66 300) rotate(-90)" font-family="'Brush Script MT','Segoe Script',cursive" font-style="italic" font-size="9" fill="${ink}" opacity=".8">M. Laborde</text>`;
+   extra+=`<text x="60" y="150" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="9" letter-spacing="2.2" fill="${ink}" opacity=".85">GLIDEPEAK</text><text x="60" y="160" text-anchor="middle" font-family="Archivo,sans-serif" font-size="4.6" letter-spacing="1.2" fill="${ink}" opacity=".65">HAND FINISHED · HOSSEGOR · FRANCE</text>`;
+  }
+ }
+ if(sn){
+  if(deck){
+   extra+=`<path d="M0 80 L18 52 L30 64 L48 34 L62 52 L78 28 L96 58 L120 44 V0 H0Z" fill="${c[1]}" opacity=".85"/><path d="M0 330 L20 350 L44 336 L70 358 L96 340 L120 352 V400 H0Z" fill="${c[1]}" opacity=".85"/><path d="M48 34 L54 42 L50 46 L44 42Z M78 28 L85 38 L80 41 L73 37Z" fill="#fff" opacity=".8"/>`;
+   const ins=[[96,126],[262,292]].map(([a,b])=>[a,a+10,b-10,b].map(y=>[50,70].map(x=>`<circle cx="${x}" cy="${y}" r="1.5" fill="#2d3238" opacity=".7"/>`).join("")).join("")).join("");
+   extra+=ins+`<text transform="translate(66 200) rotate(-90)" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="13" letter-spacing="3" fill="${ink}" opacity=".9">${(model||"GLIDEPEAK").toUpperCase()}</text><text transform="translate(52 200) rotate(-90)" text-anchor="middle" font-family="Archivo,sans-serif" font-size="5" letter-spacing="1.4" fill="${ink}" opacity=".7">GLIDEPEAK · ${dims||""}</text>`;
+  }else{
+   extra+=`<text transform="translate(74 200) rotate(-90)" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="25" letter-spacing="3" fill="${c[0]}">GLIDEPEAK</text><text transform="translate(46 200) rotate(-90)" text-anchor="middle" font-family="Archivo,sans-serif" font-size="5" letter-spacing="1.4" fill="#c9cfd5" opacity=".8">SINTERED P-TEX BASE · MADE IN FRANCE</text>`;
+  }
+ }
+ if(bd){
+  if(deck)extra+=`<circle cx="60" cy="70" r="3" fill="#ddd" stroke="#888" stroke-width=".7"/><text x="60" y="210" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="9" letter-spacing="1.6" fill="${ink}" opacity=".9">PETITE VAGUE</text><text x="60" y="220" text-anchor="middle" font-family="Archivo,sans-serif" font-size="5" letter-spacing="1.2" fill="${ink}" opacity=".7">GLIDEPEAK</text>`;
+  else extra+=`<line x1="44" y1="250" x2="40" y2="326" stroke="#b8c2c7" stroke-width="1.2"/><line x1="76" y1="250" x2="80" y2="326" stroke="#b8c2c7" stroke-width="1.2"/><text x="60" y="190" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="10" letter-spacing="2" fill="${c[1]}">GLIDEPEAK</text>`;
+ }
+ const edge=sn?`<path d="${d}" fill="none" stroke="${deck?"#1b1f24":"#a7b0b8"}" stroke-width="${deck?1.2:1.8}"/>`:`<path d="${d}" fill="none" stroke="#000" stroke-opacity=".22" stroke-width=".8"/>`;
+ const rail=bd?`<path d="${d}" fill="none" stroke="${c[1]}" stroke-width="7" opacity=".9"/>`:"";
+ return `<svg viewBox="0 0 120 400" role="img" aria-label="${model||"Planche"} vue ${deck?"de dessus":"de dessous"}"><defs>
+ <linearGradient id="${id}g" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${base[0]}"/><stop offset="1" stop-color="${base[1]}"/></linearGradient>
+ <linearGradient id="${id}r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".1" stop-color="#000" stop-opacity=".08"/><stop offset=".3" stop-color="#fff" stop-opacity=".06"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset=".9" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
+ <filter id="${id}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${sn&&!deck?1.6:.9}" numOctaves="2" seed="${uid}"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 ${sn&&!deck?.22:.1}"/></feComponentTransfer></filter>
+ <filter id="${id}b"><feGaussianBlur stdDeviation="2.2"/></filter>
  <clipPath id="${id}c"><path d="${d}"/></clipPath></defs>
- <path d="${d}" fill="url(#${id}g)"/><g clip-path="url(#${id}c)">${rows}
- ${sn||bd?"":`<line x1="60" y1="0" x2="60" y2="400" stroke="#000" stroke-opacity=".28" stroke-width="1.6"/>`}
- ${bd?`<rect x="0" y="84" width="120" height="30" fill="#000" opacity=".12"/>`:""}
- ${ins}<text x="60" y="${bd?215:200}" transform="rotate(-90 60 ${bd?215:200})" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="${bd?13:15}" fill="#fff" opacity=".92" letter-spacing="2">GLIDEPEAK</text>
- <path d="${d}" fill="url(#${id}r)"/></g>
- <path d="${d}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.2"/></svg>`}
+ <path d="${d}" fill="url(#${id}g)"/><g clip-path="url(#${id}c)">${rows}${extra}
+ <rect width="120" height="400" filter="url(#${id}n)"/>${rail}
+ <path d="${d}" fill="url(#${id}r)"/>
+ <ellipse cx="${sn?38:36}" cy="170" rx="4.5" ry="${sn?150:120}" fill="#fff" opacity="${sn&&!deck?.12:.42}" filter="url(#${id}b)"/>
+ <ellipse cx="88" cy="220" rx="2.5" ry="90" fill="#fff" opacity=".18" filter="url(#${id}b)"/></g>${edge}</svg>`}
+function shot(p,c,motif){
+ const nest=(side,x)=>board(p.shape,c,motif,side,p.name,DIMS[p.id]).replace("<svg ",`<svg x="${x}" y="6" width="120" height="400" `);
+ return `<svg viewBox="0 0 280 440" class="shot" role="img" aria-label="${p.name}, dessus et dessous"><defs><filter id="sh${uid}"><feGaussianBlur stdDeviation="5"/></filter></defs>
+ <ellipse cx="80" cy="418" rx="46" ry="6" fill="#000" opacity=".22" filter="url(#sh${uid})"/><ellipse cx="200" cy="418" rx="46" ry="6" fill="#000" opacity=".22" filter="url(#sh${uid})"/>
+ ${nest("deck",20)}${nest("bottom",140)}</svg>`}
 
 const products=[
  {id:"graviere",cat:"surf",shape:"surf",name:"Gravière 6'2",tagline:"Shortboard polyvalent",desc:"Notre modèle phare, pour des vagues de 0,5 à 2 m. Une seule planche pour presque toutes les conditions de la côte atlantique.",price:589,tag:"Best-seller",
@@ -261,15 +305,15 @@ const products=[
   colors:[["Neige","#ffffff","#c9d6e8"],["Cassis","#b65fc9","#5a2a7a"],["Citron","#f5e663","#d6a92c"]],motifs:["uni","sommets"]},
  {id:"petite-vague",cat:"body",shape:"body",name:"Petite Vague",tagline:"Bodyboard enfant",desc:"Le bodyboard des vacances à la plage, entre le jouet à 15 € et la planche technique à plus de 200 €. Solide, léger, réparable.",price:49,tag:"Bientôt",
   photos:[],
-  sizes:["S (4-7 ans)","M (8-12 ans)"],spec:"Mousse thermolaminée · leash poignet fourni",
+  sizes:["33 in (4-8 ans)","36 in (8-12 ans)"],spec:"Mousse thermolaminée · leash poignet fourni",
   colors:[["Corail","#ff9a8a","#ff5a4e"],["Lagon","#72d6e6","#1d8aa0"],["Soleil","#ffe07a","#ffb02e"]],motifs:["uni","vague"]}];
 const state={};products.forEach(p=>state[p.id]={c:0,m:p.motifs[0],s:Math.min(1,p.sizes.length-1),v:p.photos.length?0:-1});
 const stageCls={surf:"surf",snow:"snow",body:"body"};
 const mlabel={uni:"Uni",vague:"Vague",rayures:"Rayures",sommets:"Sommets"};
 function stage(p){const st=state[p.id],col=p.colors[st.c],photo=st.v>=0;
- const inner=photo?`<img src="${p.photos[st.v]}" alt="Photo d'illustration pour ${p.name}" loading="lazy">`:board(p.shape,[col[1],col[2]],st.m);
+ const inner=photo?`<img src="${p.photos[st.v]}" alt="Photo d'illustration pour ${p.name}" loading="lazy">`:shot(p,[col[1],col[2]],st.m);
  const btns=p.photos.length?`<div class="views" role="group" aria-label="Vues">${p.photos.map((_,i)=>`<button data-act="v" data-v="${i}" aria-pressed="${st.v===i}">Photo${p.photos.length>1?" "+(i+1):""}</button>`).join("")}<button data-act="v" data-v="-1" aria-pressed="${!photo}">Ton design</button></div>`:"";
- return `<div class="stage ${photo?"photo":stageCls[p.cat]}">${p.tag?`<span class="tag">${p.tag}</span>`:""}${inner}${btns}</div>`}
+ return `<div class="stage ${photo?"photo":"design"}">${p.tag?`<span class="tag">${p.tag}</span>`:""}${inner}${btns}</div>`}
 function card(p){const st=state[p.id],col=p.colors[st.c];
  return `<article class="card" data-id="${p.id}">${stage(p)}
  <div class="info"><div class="top"><h3>${p.name}</h3><span class="price">${p.price} €</span></div>
