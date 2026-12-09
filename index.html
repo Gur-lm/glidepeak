@@ -47,11 +47,11 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .stage.snow{background:linear-gradient(180deg,#cfdcf0,#f3f6fb 75%,#ffffff)}
 .stage.body{background:linear-gradient(180deg,#ffd9b8,#fff1df 70%,#f1e3c8)}
 .stage svg{height:300px;width:auto;filter:drop-shadow(0 14px 14px rgba(13,42,51,.28));transition:transform .4s}
-.stage.beach{background:#fbeee0;overflow:hidden}.stage .bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;filter:none}.stage.beach>svg:not(.bg){position:relative;z-index:1}
+
 .stage.design{background:radial-gradient(ellipse at 50% 35%,#ffffff,#ecebe7 80%)}
 .stage svg.shot{height:330px;filter:none}
 .stage img{max-height:300px;max-width:90%;object-fit:contain;transition:transform .4s}
-.card:hover .stage svg:not(.bg),.card:hover .stage img{transform:rotate(-4deg) translateY(-4px)}
+.card:hover .stage svg,.card:hover .stage img{transform:rotate(-4deg) translateY(-4px)}
 .tag{position:absolute;top:14px;left:14px;z-index:5;background:var(--coral);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
 .info{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .info .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
@@ -262,7 +262,16 @@ function board(shape,c,motif,side,model,dims){
  }
  if(bd){
   if(deck)extra+=`<circle cx="60" cy="70" r="3" fill="#ddd" stroke="#888" stroke-width=".7"/><text x="60" y="210" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="9" letter-spacing="1.6" fill="${ink}" opacity=".9">PETITE VAGUE</text><text x="60" y="220" text-anchor="middle" font-family="Archivo,sans-serif" font-size="5" letter-spacing="1.2" fill="${ink}" opacity=".7">GLIDEPEAK</text>`;
-  else extra+=`<line x1="44" y1="250" x2="40" y2="326" stroke="#b8c2c7" stroke-width="1.2"/><line x1="76" y1="250" x2="80" y2="326" stroke="#b8c2c7" stroke-width="1.2"/><text x="60" y="190" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="10" letter-spacing="2" fill="${c[1]}">GLIDEPEAK</text>`;
+  else extra+=`<circle cx="84" cy="128" r="11" fill="${c[1]}" opacity=".8"/>
+ <path d="M0 205 L22 170 L36 184 L58 142 L78 176 L92 160 L120 196 V230 H0Z" fill="#a9c0d3"/>
+ <path d="M58 142 L51 155 L56 153 L60 158 L64 152 L67 154Z M22 170 L17 178 L22 177 L26 180Z M92 160 L88 167 L92 166 L95 168Z" fill="#fff"/>
+ <path d="M0 214 L28 192 L46 206 L70 184 L96 204 L120 192 V240 H0Z" fill="#7f9db5"/>
+ <path d="M0 234 Q15 228 30 234 T60 234 T90 234 T120 234 V270 H0Z" fill="#4fb3c8"/>
+ <path d="M0 248 Q15 241 30 248 T60 248 T90 248 T120 248 V290 H0Z" fill="#1d8aa0"/>
+ <path d="M6 252 Q18 247 30 252 M50 255 Q62 250 74 255 M88 251 Q100 246 112 251" stroke="#fff" stroke-width="1.3" fill="none" opacity=".7"/>
+ <path d="M0 286 Q40 276 80 284 T120 282 V400 H0Z" fill="#f1e3c8"/><path d="M0 286 Q40 276 80 284 T120 282" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>
+ <line x1="44" y1="292" x2="41" y2="330" stroke="#c9b48e" stroke-width="1.1"/><line x1="76" y1="292" x2="79" y2="330" stroke="#c9b48e" stroke-width="1.1"/>
+ <text x="60" y="100" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="10" letter-spacing="2" fill="${c[1]}">GLIDEPEAK</text>`;
  }
  const edge=sn?`<path d="${d}" fill="none" stroke="${deck?"#1b1f24":"#a7b0b8"}" stroke-width="${deck?1.2:1.8}"/>`:`<path d="${d}" fill="none" stroke="#000" stroke-opacity=".22" stroke-width=".8"/>`;
  const rail=bd?`<path d="${d}" fill="none" stroke="${c[1]}" stroke-width="7" opacity=".9"/>`:"";
@@ -302,19 +311,8 @@ const products=[
 const state={};products.forEach(p=>state[p.id]={c:0,m:p.motifs[0],s:p.id==="graviere"?2:Math.min(1,p.sizes.length-1)});
 const stageCls={surf:"surf",snow:"snow",body:"body"};
 const mlabel={uni:"Uni",vague:"Vague",rayures:"Rayures",sommets:"Sommets"};
-function stage(p,ci){const st=state[p.id],col=p.colors[ci??st.c],body=p.cat==="body";
- return `<div class="stage design${body?" beach":""}">${body?beach():""}${p.tag?`<span class="tag">${p.tag}</span>`:""}${shot(p,[col[1],col[2]],st.m)}</div>`}
-function beach(){return `<svg class="bg" viewBox="0 0 400 390" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
- <defs><linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f5"/><stop offset="1" stop-color="#fbeee0"/></linearGradient></defs>
- <rect width="400" height="390" fill="url(#bsky)"/><circle cx="318" cy="70" r="30" fill="#ffd27a" opacity=".85"/>
- <path d="M0 190 L60 120 L95 150 L150 80 L205 145 L240 115 L300 175 L340 140 L400 185 V230 H0Z" fill="#9db7cc"/>
- <path d="M150 80 L132 101 L142 99 L150 108 L160 98 L168 102Z M60 120 L48 134 L58 132 L66 138Z" fill="#fff" opacity=".9"/>
- <path d="M0 205 L45 170 L90 195 L135 160 L190 200 L250 170 L310 200 L360 178 L400 200 V240 H0Z" fill="#7d9bb3"/>
- <path d="M0 232 Q50 222 100 232 T200 232 T300 232 T400 232 V300 H0Z" fill="#4fb3c8"/>
- <path d="M0 255 Q50 244 100 255 T200 255 T300 255 T400 255 V310 H0Z" fill="#1d8aa0"/>
- <path d="M20 262 Q60 254 100 262 M180 264 Q220 256 260 264 M300 260 Q340 252 380 260" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>
- <path d="M0 300 Q120 280 240 296 T400 292 V390 H0Z" fill="#f1e3c8"/>
- <path d="M0 300 Q120 280 240 296 T400 292" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/></svg>`}
+function stage(p,ci){const st=state[p.id],col=p.colors[ci??st.c];
+ return `<div class="stage design">${p.tag?`<span class="tag">${p.tag}</span>`:""}${shot(p,[col[1],col[2]],st.m)}</div>`}
 function card(p){const st=state[p.id],col=p.colors[st.c];
  return `<article class="card" data-id="${p.id}">${stage(p)}
  <div class="info"><div class="top"><h3>${p.name}</h3><span class="price">${p.price} €</span></div>
