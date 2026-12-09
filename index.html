@@ -53,6 +53,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .stage img{max-height:300px;max-width:90%;object-fit:contain;transition:transform .4s}
 .card:hover .stage svg,.card:hover .stage img{transform:rotate(-4deg) translateY(-4px)}
 .tag{position:absolute;top:14px;left:14px;z-index:5;background:var(--coral);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.tag.burst{top:4px;left:4px;width:118px;height:70px;padding:0;border-radius:0;display:grid;place-items:center;font-size:13px;font-weight:800;letter-spacing:.3px;background:#ff5a4e;clip-path:polygon(100.0% 50.0%,90.6% 55.8%,98.0% 64.1%,87.3% 67.0%,92.1% 77.0%,81.0% 76.8%,82.7% 87.8%,72.2% 84.5%,70.8% 95.5%,61.6% 89.3%,57.1% 99.5%,50.0% 91.0%,42.9% 99.5%,38.4% 89.3%,29.2% 95.5%,27.8% 84.5%,17.3% 87.8%,19.0% 76.8%,7.9% 77.0%,12.7% 67.0%,2.0% 64.1%,9.4% 55.8%,0.0% 50.0%,9.4% 44.2%,2.0% 35.9%,12.7% 33.0%,7.9% 23.0%,19.0% 23.2%,17.3% 12.2%,27.8% 15.5%,29.2% 4.5%,38.4% 10.7%,42.9% 0.5%,50.0% 9.0%,57.1% 0.5%,61.6% 10.7%,70.8% 4.5%,72.2% 15.5%,82.7% 12.2%,81.0% 23.2%,92.1% 23.0%,87.3% 33.0%,98.0% 35.9%,90.6% 44.2%);transform:rotate(-8deg);animation:pop 2.4s ease-in-out infinite}@keyframes pop{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(-8deg) scale(1.07)}}@media (prefers-reduced-motion:reduce){.tag.burst{animation:none}}
 .info{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .info .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .price{font-weight:800;font-size:20px;white-space:nowrap}
@@ -312,7 +313,7 @@ const state={};products.forEach(p=>state[p.id]={c:0,m:p.motifs[0],s:p.id==="grav
 const stageCls={surf:"surf",snow:"snow",body:"body"};
 const mlabel={uni:"Uni",vague:"Vague",rayures:"Rayures",sommets:"Sommets"};
 function stage(p,ci){const st=state[p.id],col=p.colors[ci??st.c];
- return `<div class="stage design">${p.tag?`<span class="tag">${p.tag}</span>`:""}${shot(p,[col[1],col[2]],st.m)}</div>`}
+ return `<div class="stage design">${p.tag?`<span class="tag${p.tag==="Best-seller"?" burst":""}">${p.tag}</span>`:""}${shot(p,[col[1],col[2]],st.m)}</div>`}
 function card(p){const st=state[p.id],col=p.colors[st.c];
  return `<article class="card" data-id="${p.id}">${stage(p)}
  <div class="info"><div class="top"><h3>${p.name}</h3><span class="price">${p.price} €</span></div>
