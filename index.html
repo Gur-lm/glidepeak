@@ -98,6 +98,7 @@ input,select,textarea{font:16px Archivo,sans-serif;padding:12px;border-radius:10
 footer{background:var(--sea);color:#e6f3f5}
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;font-size:15px}
 footer b{color:#fff}
+.social{display:flex;gap:10px;margin-top:8px}.social a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;transition:background .2s,transform .2s}.social a:hover,.social a:focus-visible{background:var(--coral,#ff5a4e);transform:translateY(-2px)}.social svg{width:20px;height:20px}
 @media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.scene{aspect-ratio:4/3}}
 @media(max-width:600px){.nav a.tab{padding:8px 10px;font-size:15px}.logo{width:100%}.timeline:before{left:60px}.timeline li{grid-template-columns:48px minmax(0,1fr);gap:30px}.timeline li:after{left:54px}.timeline b{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -210,6 +211,7 @@ footer b{color:#fff}
  <div><b>GLIDEPEAK SAS</b><br>ZA Pédebert, 40150 Soorts-Hossegor<br>Capital de 300 000 €</div>
  <div><b>Le shop</b><br><a href="#shop">Surfs</a> · <a href="#shop">Snowboards</a> · <a href="#shop">Bodyboards</a></div>
  <div><b>La maison</b><br><a href="#histoire">Notre histoire</a> · <a href="#rejoindre">Nous rejoindre</a></div>
+ <div><b>Suivez-nous</b><div class="social"><a href="#" data-social="Instagram" aria-label="Instagram de GLIDEPEAK"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a><a href="#" data-social="LinkedIn" aria-label="LinkedIn de GLIDEPEAK"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a><a href="#" data-social="YouTube" aria-label="Chaîne YouTube de GLIDEPEAK"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg></a></div></div>
  <div style="font-size:13px;opacity:.85">Entreprise fictive créée pour le projet de gestion budgétaire du groupe 5 (Master 1 Finance d'entreprise, Université de Toulon). Tous les visuels sont dessinés pour le site.</div>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
@@ -341,6 +343,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button[data-act]
 function preview(cardEl,ci){const p=products.find(x=>x.id===cardEl.dataset.id),st=state[p.id],i=ci??st.c;
  const old=cardEl.querySelector(".stage");old.outerHTML=stage(p,i);
  cardEl.querySelector("[data-col]").textContent="Coloris : "+p.colors[i][0]+(i!==st.c?" (aperçu, clique pour choisir)":"")}
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-social]");if(!a)return;e.preventDefault();say(`Compte ${a.dataset.social} de GLIDEPEAK : entreprise fictive, pas de vrai compte.`)});
 document.addEventListener("mouseover",e=>{const b=e.target.closest('button[data-act="c"]');if(b)preview(b.closest(".card"),+b.dataset.v)});
 document.addEventListener("mouseout",e=>{const b=e.target.closest('button[data-act="c"]');if(b&&!b.contains(e.relatedTarget))preview(b.closest(".card"))});
 document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}));
